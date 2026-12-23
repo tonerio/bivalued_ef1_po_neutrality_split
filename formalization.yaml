@@ -1,0 +1,118 @@
+version: "v0.4"
+project:
+  name: "Neutrality impossibility and recovery results for bi-valued deterministic DSIC, EF1 and PO allocation"
+  description: >-
+    We formalize an impossibility and several existence results for Bu and Tao's open problem on
+    bi-valued indivisible-goods allocation (arXiv:2407.13634v3, Sections 7 and 9). For n = 2,
+    m = 4 and real values with 0 < q and 2q < p, no deterministic mechanism whose realized
+    utilities depend only on the demand-overlap counts (utility neutrality) is truthful, EF1 and
+    Pareto optimal. Deterministic mechanisms, constructed explicitly in the proofs, are truthful,
+    EF1 and Pareto optimal for all 0 < q < p at n = 2 with m = 4 or m = 6 (where Maximum Nash
+    Welfare fails truthfulness), and for all n >= 1 with m <= n + 1. For n = 2 and m = 2k a
+    utility-neutral such mechanism exists whenever (k - 1) p <= k q, which at k = 2 meets the
+    impossibility range exactly. The general question is not settled here.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+classification:
+  arxiv: [cs.GT, econ.TH]
+  msc2020: [91B32, 91B03, 91A80]
+
+sources:
+  - title: "Truthful and Almost Envy-Free Mechanism of Allocating Indivisible Goods: the Power of Randomness"
+    authors: ["Xiaolin Bu", "Biaoshuai Tao"]
+    id: "https://arxiv.org/abs/2407.13634"
+    type: paper
+    location: "arXiv:2407.13634v3 (December 2025): Section 7.1 (MNW non-truthfulness at n = 2, m = 6) and Section 9 (open deterministic bi-valued DSIC + EF1 + PO question)"
+    relationship: background
+    note: >-
+      Poses the existence of deterministic truthful EF1 + PO mechanisms under bi-valued additive
+      valuations {q, p} with 0 < q < p and proves Maximum Nash Welfare fails truthfulness at
+      n = 2, m = 6, q = 1, p = 2.
+    author_endorsement: not-contacted
+  - title: "Utility-Neutrality Impossibility and Universal Non-Neutral Recovery Proofs"
+    type: original-proof
+    location: "BivaluedEF1PO/"
+    relationship: other
+    note: >-
+      Complete original Lean 4 proofs of the six-profile algebraic utility-neutrality
+      impossibility at n = 2, m = 4 (2 * q < p), price-independent mechanisms at n = 2, m = 4
+      and n = 2, m = 6, serial-quota mechanisms for m <= n + 1 via finite bipartite augmenting
+      paths, and utility-neutral high-ratio mechanisms for n = 2, m = 2 * k.
+
+related_formalizations:
+  - id: "https://github.com/tonerio/bivalued_matroid_menu_rigidity"
+    relationship: other
+    note: >-
+      Parallel formalization by the same maintainer, with a different construction and no
+      shared proof code, proving existence of truthful, EF1 and Pareto optimal mechanisms for
+      every m <= n + 2.
+
+status:
+  scope: >-
+    All five named theorems are proved without sorry or native_decide over real-valued
+    bi-valued valuations {q, p} with 0 < q < p. This repository does not decide the general
+    question: at general prices it leaves open n = 2 with m = 5 or m >= 7, n >= 3 with
+    m >= n + 2 (the companion formalization covers m = n + 2), and utility-neutral mechanisms
+    outside the stated ranges. Counts exclude only the isolated statement placeholders in
+    Challenge.lean used by Comparator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: BivaluedEF1PO.utility_neutral_impossibility_n2_m4
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: BivaluedEF1PO.pair_split_swap_universal_n2_m4
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: BivaluedEF1PO.serial_quota_universal_m_le_succ_n
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: BivaluedEF1PO.balanced_high_ratio_recovery
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: BivaluedEF1PO.universal_balanced_n2_m6
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+fidelity:
+  divergences: >-
+    Valuations are formalized directly over ℝ with high-value sets H_i : Finset (Fin m) and
+    complete deterministic allocations A : Fin m -> Fin n. UtilityNeutral requires realized
+    utility vectors at n = 2 to depend only on the demand-overlap counts
+    (|H_0 \ H_1|, |H_1 \ H_0|, |H_0 cap H_1|); this is neutrality across goods and does not
+    require anonymity of agents. The compared impossibility theorem assumes Pareto optimality.
+    Its proof does not use that assumption, which a library lemma records; that lemma is not a
+    compared target.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Google Gemini", "Anthropic Claude"]
+      tool_setup: >-
+        C++ and CaDiCaL SAT searches for candidate construction, with Lean 4, Mathlib, lake, leanchecker, and Comparator verifying all proofs and certificates.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed.

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BivaluedEF1PO.utility_neutral_impossibility_n2_m4",
+    "BivaluedEF1PO.pair_split_swap_universal_n2_m4",
+    "BivaluedEF1PO.serial_quota_universal_m_le_succ_n",
+    "BivaluedEF1PO.balanced_high_ratio_recovery",
+    "BivaluedEF1PO.universal_balanced_n2_m6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
